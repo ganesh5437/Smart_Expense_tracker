@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>All Expenses</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense['date'] }}</td>
+            <td>{{ expense['category'] }}</td>
+            <td>{{ expense['amount'] }}</td>
+            <td>{{ expense['description'] }}</td>
+            <td>
+                <a href="/delete/{{ expense['id'] }}">Delete</a> |
+                <a href="/edit/{{ expense['id'] }}">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Total: {{ total }}</h3>
+
+<br>
+
+<h3>Spending Chart</h3>
+<img src="{{ url_for('static', filename='chart.png') }}"
+     width="400"
+     alt="Category Wise Spending Chart">
+
+<br><br>
+
+<a href="/">Back to Add Expense</a>
+
+</body>
+</html>
